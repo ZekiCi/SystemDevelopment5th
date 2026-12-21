@@ -3,6 +3,7 @@ Test suite for the Calculator class.
 """
 
 import pytest
+
 from calculator.calculator import Calculator, InvalidInputException
 
 
@@ -161,6 +162,7 @@ class TestDivision:
         # Assert
         assert result == expected
 
+
 class TestDivisionByZero:
     """Tests for dividing by zero."""
 
@@ -208,26 +210,32 @@ class TestInputRange:
         with pytest.raises(InvalidInputException, match=r"^Input out of range$"):
             getattr(calc, operation)(1, -1000001)
 
-    @pytest.mark.parametrize("operation, expected", [
-        ("add", 2000000),
-        ("subtract", 0),
-        ("multiply", 1000000000000),
-        ("divide", 1),
-    ])
+    @pytest.mark.parametrize(
+        "operation, expected",
+        [
+            ("add", 2000000),
+            ("subtract", 0),
+            ("multiply", 1000000000000),
+            ("divide", 1),
+        ],
+    )
     def test_upper_boundary_is_valid(self, operation, expected):
         """1,000,000 is still inside the valid range."""
         calc = Calculator()
         result = getattr(calc, operation)(1000000, 1000000)
         assert result == expected
 
-    @pytest.mark.parametrize("operation, expected", [
-        ("add", -2000000),
-        ("subtract", 0),
-        ("multiply", 1000000000000),
-        ("divide", 1),
-    ])
+    @pytest.mark.parametrize(
+        "operation, expected",
+        [
+            ("add", -2000000),
+            ("subtract", 0),
+            ("multiply", 1000000000000),
+            ("divide", 1),
+        ],
+    )
     def test_lower_boundary_is_valid(self, operation, expected):
         """-1,000,000 is still inside the valid range."""
         calc = Calculator()
         result = getattr(calc, operation)(-1000000, -1000000)
-        assert result == expected        
+        assert result == expected
